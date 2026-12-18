@@ -180,5 +180,53 @@
       "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/tag/v2.0.0",
       "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/download/v2.0.0/tinkerglass-mod.zip"
     }
+  },
+  {
+    "id": "lookup",
+    "name": "Look Up",
+    "repo": "kalabayevaltair/tinkerglass-mod-lookup",
+    "branch": "main",
+    "maturity": "alpha",
+    "tagline": "Ультралёгкое IMU-напоминание поднять голову (100 Гц core.hub, < 1% CPU)",
+    "summary": "Отслеживает наклон (pitch) и крен (roll) головы на 100 Гц через core.hub и рисует ультралёгкий прямой оверлей поверх gfx0 без перерисовок Embedded Wizard и записей во флеш. Показывает мягкую янтарную подсветку верхнего края при долгом наклоне головы вниз (с настраиваемым порогом, задержкой и гистерезисом 3°), опциональный прицел нейтрального горизонта и мягкий звуковой сигнал пьезопищалки.",
+    "highlights": [
+      "100 Гц трекинг наклона и крена головы через core.hub (< 1% CPU, без libm)",
+      "Янтарная подсветка верхнего края + настраиваемый порог (10–25°) и задержка (1–5 с)",
+      "Калибровка Set neutral и минималистичный прицел горизонта с индикацией крена",
+      "Опциональный мягкий сигнал BuzzerManager и автоскрытие в меню (Hide in menu)"
+    ],
+    "tags": [
+      "IMU 100 Hz",
+      "Posture Alert",
+      "Horizon Reticle",
+      "< 1% CPU",
+      "Zero eMMC Wear"
+    ],
+    "replacesNote": null,
+    "safetyNote": "Alpha · требует core.hub. При совместной работе со Snow включите Hide in flight = On в настройках Snow, чтобы два gfx0-оверлея не перекрывались в полёте.",
+    "screenshots": [
+      {
+        "path": "docs/goggles_triggered.png",
+        "caption": "Сработавшее напоминание: янтарная подсветка верхнего края и прицел горизонта"
+      },
+      {
+        "path": "docs/goggles_settings.png",
+        "caption": "Живые настройки Look Up в консоли tinkerglass (Hide in menu = On)"
+      },
+      {
+        "path": "docs/goggles_restored.png",
+        "caption": "Побитовое восстановление экрана при отключении оверлея"
+      }
+    ],
+    "fallback": {
+      "tag": "v1.0.0",
+      "version": "1.0.0",
+      "publishedAt": "2026-12-18T14:54:09Z",
+      "sha256": "4551e81dac947b04c56c19d9a98020f3316ff6760fa2b8a655604d40f4e2b943",
+      "size": 5060241,
+      "assetName": "tinkerglass-mod.zip",
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/tag/v1.0.0",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/download/v1.0.0/tinkerglass-mod.zip"
+    }
   }
 ]

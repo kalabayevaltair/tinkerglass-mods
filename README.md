@@ -9,6 +9,7 @@
 - **[`tinkerglass-mod-analog`](https://github.com/kalabayevaltair/tinkerglass-mod-analog)** — форк Field Toolkit: 5.8 ГГц анализатор спектра (48 каналов), Auto-Find VTX, Drone Finder с A2/A3-стрелками и пищалкой-парктроником, Pack Counter, оценка дистанции и график RSSI.
 - **[`tinkerglass-mod-bfconfig`](https://github.com/kalabayevaltair/tinkerglass-mod-bfconfig)** — нативный Betaflight MSP-конфигуратор по USB-C OTG (телеметрия, VTX, Rates, PID, Battery, калибровка акселерометра, EEPROM/DFU с блокировкой записи при арминге).
 - **[`tinkerglass-mod-snow`](https://github.com/kalabayevaltair/tinkerglass-mod-snow)** — 30 fps оверлей (Snow / Xmas / Rain / Confetti) с прямым патчингом кадрового буфера и опциональным IMU-трекингом головы (`core.hub`).
+- **[`tinkerglass-mod-lookup`](https://github.com/kalabayevaltair/tinkerglass-mod-lookup)** — ультралёгкое IMU-напоминание поднять голову (`Look Up`, 100 Гц `core.hub`, янтарная подсветка края, прицел горизонта и опциональный сигнал `BuzzerManager`).
 
 ## Как устроен безопасный WebUSB-установщик
 
@@ -19,15 +20,15 @@
    - **RAM (`--ram`)**: монтирует `tmpfs` поверх `/vendor/tinkerglass` (раздел `/vendor` не трогается, откат по перезагрузке или кнопкой «Выйти из RAM»).
    - **Постоянно (`/vendor`)**: при активном RAM сначала вызывает `tgd leave-ram`, затем атомарно коммитит, проверяет возврат `/vendor` в `read-only`, запускает сессию, ждёт 35-секундный health-check и выполняет `tgd settle` (или автоматический `tgd revert` при сбое).
 
-## Как добавить новый мод (например `lookup`)
+## Как добавить новый мод
 
 Отредактируйте [`public/mods.json`](public/mods.json), добавив новый объект в массив:
 
 ```json
 {
-  "id": "lookup",
-  "name": "Lookup",
-  "repo": "kalabayevaltair/tinkerglass-mod-lookup",
+  "id": "my_mod",
+  "name": "My Mod",
+  "repo": "kalabayevaltair/tinkerglass-mod-my_mod",
   "branch": "main",
   "maturity": "alpha",
   "tagline": "Краткое описание в одну строку",
@@ -46,8 +47,8 @@
     "sha256": "<64-hex-sha256>",
     "size": 123456,
     "assetName": "tinkerglass-mod.zip",
-    "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/tag/v0.1.0",
-    "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/download/v0.1.0/tinkerglass-mod.zip"
+    "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-my_mod/releases/tag/v0.1.0",
+    "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-my_mod/releases/download/v0.1.0/tinkerglass-mod.zip"
   }
 }
 ```
