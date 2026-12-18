@@ -13,7 +13,7 @@ export const INDEX_FORMAT = 1;
 export const MENU_LIMIT = 32;
 export const RAM_INSTALL_MAX_BYTES = Math.floor(RAM_BYTES_LIMIT / 3);
 
-const CORE_PRELOAD_ORDER = ["core/display/display.so", "core/menu/menu.so"];
+const CORE_PRELOAD_ORDER = ["core/display.so", "core/menu.so"];
 
 export function dirName(id) {
   return id.startsWith("core.") ? id.slice(5) : id;

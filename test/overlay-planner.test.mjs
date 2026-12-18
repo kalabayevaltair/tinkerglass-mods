@@ -10,9 +10,9 @@ async function buildFakeExistingInstall({ extraMenuEntries = 0 } = {}) {
     { path: "bin/tg-usbd", mode: "0755", label: "exec", sha256: "b".repeat(64), size: 40000 },
     { path: "boot.rc", mode: "0644", label: "file", sha256: "c".repeat(64), size: 1200 },
     { path: "lib/loader.so", mode: "0644", label: "lib", sha256: "d".repeat(64), size: 50000 },
-    { path: "core/display/display.so", mode: "0644", label: "lib", sha256: "e".repeat(64), size: 80000 },
-    { path: "core/menu/menu.so", mode: "0644", label: "lib", sha256: "f".repeat(64), size: 60000 },
-    { path: "core/hub/hub.so", mode: "0644", label: "lib", sha256: "1".repeat(64), size: 70000 },
+    { path: "core/display.so", mode: "0644", label: "lib", sha256: "e".repeat(64), size: 80000 },
+    { path: "core/menu.so", mode: "0644", label: "lib", sha256: "f".repeat(64), size: 60000 },
+    { path: "core/hub.so", mode: "0644", label: "lib", sha256: "1".repeat(64), size: 70000 },
     { path: "mods/sounds/sounds.so", mode: "0644", label: "lib", sha256: "2".repeat(64), size: 30000 },
     { path: "mods/background/background.so", mode: "0644", label: "lib", sha256: "3".repeat(64), size: 25000 },
     { path: "mods/background/release.json", mode: "0644", label: "file", sha256: "4".repeat(64), size: 1500 },
@@ -32,9 +32,9 @@ async function buildFakeExistingInstall({ extraMenuEntries = 0 } = {}) {
     "sdk 1.5.0",
     ...files.map((f) => `file ${f.path} ${f.mode} ${f.label} ${f.sha256} ${f.size}`),
     "preload lib/loader.so",
-    "preload core/display/display.so",
-    "preload core/menu/menu.so",
-    "preload core/hub/hub.so",
+    "preload core/display.so",
+    "preload core/menu.so",
+    "preload core/hub.so",
     "preload mods/sounds/sounds.so",
     "preload mods/background/background.so",
     "preload mods/analog/analog.so",
@@ -185,8 +185,8 @@ test("buildOverlayPlan preserves existing mods, replaces existing same-id mod, a
 
   // Preload list: core first, kept preloads next, snow & analog once, bfconfig NOT in preload
   assert.equal(reparsed.preloads[0], "lib/loader.so");
-  assert.equal(reparsed.preloads[1], "core/display/display.so");
-  assert.equal(reparsed.preloads[2], "core/menu/menu.so");
+  assert.equal(reparsed.preloads[1], "core/display.so");
+  assert.equal(reparsed.preloads[2], "core/menu.so");
   assert.ok(reparsed.preloads.includes("mods/sounds/sounds.so"));
   assert.ok(reparsed.preloads.includes("mods/background/background.so"));
   assert.equal(reparsed.preloads.filter((p) => p === "mods/analog/analog.so").length, 1);
