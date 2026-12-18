@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tinkerglass-mods — Моды для DJI Goggles 3 (@kalabayevaltair)</title>
+  <meta name="description" content="Каталог и безопасный WebUSB-установщик модов для DJI Goggles 3 поверх tinkerglass: Analog FPV Field Toolkit, BF Configurator и Snow." />
+  <meta name="theme-color" content="#090c10" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="./favicon.svg" alt="" width="28" height="28" />
+        <div>
+          <span class="brand-name">tinkerglass<span class="accent">-mods</span></span>
+          <span class="brand-sub">DJI Goggles 3 · @kalabayevaltair</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#mods">Моды</a>
+        <a href="#guide">Инструкция</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/kalabayevaltair/tinkerglass-mods" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="device-bar" id="device-bar">
+        <span class="status-pill status-idle" id="device-status-pill">Очки не подключены</span>
+        <div class="device-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-connect">Подключить очки</button>
+          <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-refresh-device" title="Обновить статус очков">Обновить</button>
+          <button type="button" class="btn btn-sm btn-warn hidden" id="btn-leave-ram" title="Завершить временную RAM-сессию">Выйти из RAM</button>
+          <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-disconnect">Отключить</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-stack">
+    <section class="hero card">
+      <div class="hero-copy">
+        <div class="eyebrow">FPV MOD CATALOG · WEBUSB OVERLAY INSTALLER</div>
+        <h1>Моды для DJI Goggles 3 поверх вашего <span class="mono">tinkerglass</span></h1>
+        <p class="hero-lead">
+          Устанавливайте моды прямо из браузера по USB-C <strong>поверх уже установленного tinkerglass</strong> —
+          все остальные ваши моды, настройки и данные в <span class="mono">/data/tinkerglass</span> сохраняются.
+          Сначала проверьте в <strong>RAM (до перезагрузки)</strong>, а затем при желании закрепите на <span class="mono">/vendor</span>.
+        </p>
+
+        <div class="browser-warning hidden" id="browser-warning" role="alert"></div>
+
+        <div class="bundle-box">
+          <div class="bundle-header">
+            <div>
+              <h2>Установить все моды сразу</h2>
+              <p class="muted small">Поставит выбранный набор поверх вашей текущей конфигурации без потери сторонних и core-модулей.</p>
+            </div>
+            <div class="cli-mode-switch" role="group" aria-label="Режим CLI-команды">
+              <span class="small muted">CLI:</span>
+              <button type="button" class="seg-btn active" data-cli-mode="ram">RAM (--temporary)</button>
+              <button type="button" class="seg-btn" data-cli-mode="vendor">/vendor</button>
+            </div>
+          </div>
+
+          <div class="bundle-actions">
+            <button type="button" class="btn btn-safe" id="btn-install-all-ram">
+              <span>⚡ Попробовать все в RAM</span>
+            </button>
+            <button type="button" class="btn btn-vendor" id="btn-install-all-vendor">
+              <span>💾 Установить все на /vendor</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-copy-all-cli">
+              <span>📋 Копировать CLI для всех</span>
+            </button>
+          </div>
+
+          <p class="safety-hint">
+            <strong>Безопасность:</strong> режим <em>RAM</em> монтирует <span class="mono">tmpfs</span> и вообще не трогает раздел <span class="mono">/vendor</span>.
+            Установка на <span class="mono">/vendor</span> атомарно пересобирает дерево версии с проверкой SHA-256, 35-секундным health-check и автооткатом при сбое.
+          </p>
+        </div>
+      </div>
+
+      <aside class="device-telemetry card-inner" id="device-telemetry">
+        <div class="telemetry-title">Состояние подключённых очков</div>
+        <dl class="telemetry-grid" id="telemetry-dl">
+          <div><dt>Платформа</dt><dd>DJI Goggles 3 (<span class="mono">zv902</span>)</dd></div>
+          <div><dt>Прошивка</dt><dd id="tel-fw">—</dd></div>
+          <div><dt>tinkerglass</dt><dd id="tel-tg">—</dd></div>
+          <div><dt>Режим</dt><dd id="tel-mode">—</dd></div>
+          <div><dt>Установлено модов</dt><dd id="tel-mods">—</dd></div>
+        </dl>
+        <div class="installed-list-wrap hidden" id="installed-list-wrap">
+          <div class="small muted">Активные моды на очках:</div>
+          <div class="installed-chips" id="installed-chips"></div>
+        </div>
+        <p class="small muted telemetry-note">
+          Если <span class="mono">tinkerglass</span> ещё не установлен на очки, сначала выполните базовую установку на
+          <a href="https://tinkerglass.org/app" target="_blank" rel="noopener">tinkerglass.org/app</a>.
+        </p>
+      </aside>
+    </section>
+
+    <section id="mods" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Доступные моды</h2>
+          <p class="muted small">Версии, даты, архивы <span class="mono">tinkerglass-mod.zip</span> и SHA-256 подтягиваются из GitHub Releases автоматически (с резервным кэшем).</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-refresh-releases">↻ Обновить релизы</button>
+      </div>
+
+      <div class="mods-grid" id="mods-grid">
+        <div class="card loading-card">Загрузка каталога модов…</div>
+      </div>
+    </section>
+
+    <section id="guide" class="section-block card">
+      <h2>Быстрая инструкция по установке</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Подготовьте очки и браузер</h3>
+          <p>Откройте этот сайт в <strong>Chrome</strong>, <strong>Edge</strong>, <strong>Brave</strong> или Opera (ПК или Android). Убедитесь, что на очках уже установлен <span class="mono">tinkerglass</span> v0.4.0+.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Подключите по USB-C</h3>
+          <p>Включите Goggles 3 и соедините их с компьютером или смартфоном <strong>data-кабелем USB-C</strong>. Нажмите «Подключить очки» и выберите устройство DJI в окне браузера.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Сначала проверьте в RAM</h3>
+          <p>Нажмите <strong>«Попробовать в RAM»</strong> — сайт прочитает ваш текущий список модов, добавит выбранный мод в <span class="mono">tmpfs</span> и запустит сессию без записи на <span class="mono">/vendor</span>.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">04</span>
+          <h3>Закрепите на /vendor</h3>
+          <p>Если всё работает отлично, нажмите <strong>«На /vendor»</strong> — новая сборка сохранится постоянно, а настройки в <span class="mono">/data/tinkerglass</span> и прочие моды останутся на месте.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section-block card">
+      <h2>FAQ и частые вопросы</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Какие браузеры и ОС поддерживаются для WebUSB?</summary>
+          <p>Нужен любой Chromium-браузер по HTTPS: <strong>Google Chrome, Microsoft Edge, Brave, Opera</strong> на Windows, macOS, Linux или Android. Firefox, Safari и все браузеры на iOS/iPadOS (включая Chrome на iPhone/iPad) не поддерживают WebUSB. В этом случае используйте CLI-команду <span class="mono">./tg mod apply</span> на ПК.</p>
+        </details>
+        <details>
+          <summary>Какой USB-кабель нужен для установки и для BF Configurator?</summary>
+          <p>Для установки модов с ПК или телефона подходит любой <strong>качественный кабель USB-C с линиями передачи данных</strong> (зарядные кабели без data-линий не определяют очки). Для работы <strong>BF Configurator</strong> в поле нужен USB-C OTG кабель или переходник между Goggles 3 и полётным контроллером Betaflight.</p>
+        </details>
+        <details>
+          <summary>Почему безопасно тестировать моды сначала в RAM?</summary>
+          <p>В режиме RAM (<span class="mono">tgd commit --ram</span>) <span class="mono">tinkerglass</span> монтирует виртуальный раздел <span class="mono">tmpfs</span> в оперативной памяти поверх <span class="mono">/vendor/tinkerglass</span>. Раздел <span class="mono">/vendor</span> вообще не перемонтируется на запись, износ eMMC равен нулю, а обычная перезагрузка очков (или кнопка «Выйти из RAM») мгновенно возвращает прежнее состояние.</p>
+        </details>
+        <details>
+          <summary>Не сотрутся ли другие мои моды и настройки при установке?</summary>
+          <p>Нет. Установщик читает актуальный <span class="mono">index</span>, <span class="mono">menu</span> и <span class="mono">settings</span> прямо с ваших очков, копирует на устройстве все существующие модули (включая <span class="mono">core.*</span>, сторонние и legacy-моды), и добавляет/обновляет только выбранный мод. Пользовательские настройки в <span class="mono">/data/tinkerglass/config/</span> никогда не перезаписываются. Исключение: установка <span class="mono">tinkerglass-mod-analog</span> заменит прежнюю версию <span class="mono">analog</span> (с сохранением настроек).</p>
+        </details>
+        <details>
+          <summary>Что делать, если браузер пишет «USB-интерфейс занят» или не видит очки?</summary>
+          <p><strong>1)</strong> На ПК закройте локальный ADB-сервер командой <span class="mono">adb kill-server</span>, а также закройте Android Studio, scrcpy, DJI Assistant и соседние вкладки с <span class="mono">tinkerglass.org</span>.<br />
+          <strong>2)</strong> На <strong>Windows</strong> при ошибке захвата DUML установите драйвер <strong>WinUSB</strong> для <em>Interface 4</em> через Zadig (для ADB-интерфейса Windows обычно подтягивает WinUSB сама).<br />
+          <strong>3)</strong> На <strong>Linux</strong> проверьте правило udev для Vendor ID <span class="mono">2ca3</span> (<span class="mono">SUBSYSTEM=="usb", ATTR{idVendor}=="2ca3", MODE="0666"</span>).</p>
+        </details>
+        <details>
+          <summary>Как установить через CLI (командную строку) вручную?</summary>
+          <p>Клонируйте <a href="https://github.com/tinkerglass-org/tinkerglass" target="_blank" rel="noopener">tinkerglass</a>, соберите базовый core-бандл (<span class="mono">./tg dev build --core-only</span>), затем нажмите кнопку <strong>«Копировать CLI»</strong> на нужной карточке (или «для всех»). Вы также можете заменить <span class="mono">$(ls -t ...)</span> на точный путь вроде <span class="mono">--bundle=out/tinkerglass-0.5.0.zip</span> и предварительно просмотреть план командой <span class="mono">./tg mod plan</span>.</p>
+        </details>
+        <details>
+          <summary>Как откатиться, если после установки на /vendor очки не запускают интерфейс?</summary>
+          <p>Установщик запускает встроенную 35-секундную проверку здоровья (<span class="mono">tgd settle</span>) и автоматически откатывает <span class="mono">current</span> на предыдущую версию (<span class="mono">tgd revert</span>), если сессия не прошла проверку. Кроме того, при включении очков вы всегда можете <strong>несколько раз нажать кнопку BACK</strong> (10–25 с от старта), чтобы загрузиться в чистое стоковое меню DJI.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Разработка модов: <a href="https://github.com/kalabayevaltair" target="_blank" rel="noopener">@kalabayevaltair</a> ·
+      Платформа: <a href="https://github.com/tinkerglass-org/tinkerglass" target="_blank" rel="noopener">tinkerglass</a> (AGPL-3.0-or-later) ·
+      <a href="https://dev.tinkerglass.org/mods" target="_blank" rel="noopener">Публичный каталог tinkerglass</a>
+    </p>
+  </footer>
+
+  <!-- Install Preview & Progress Modal -->
+  <div class="modal-backdrop hidden" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-panel card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="install-modal-eyebrow">WEBUSB OVERLAY INSTALLER</span>
+          <h2 id="install-modal-title">Установка модов</h2>
+        </div>
+        <button type="button" class="icon-close" id="btn-close-install-modal" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="install-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-panel">
+      <button type="button" class="icon-close lightbox-close" id="btn-close-lightbox" aria-label="Закрыть просмотр">✕</button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="btn-lb-prev" aria-label="Предыдущий скриншот">‹</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav next" id="btn-lb-next" aria-label="Следующий скриншот">›</button>
+      </div>
+      <div class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter" class="mono muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

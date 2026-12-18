@@ -1,0 +1,26 @@
+{
+  "name": "tinkerglass-mods",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.28.0",
+  "scripts": {
+    "build": "esbuild src/webusb-entry.js --bundle --format=esm --platform=browser --target=es2022 --minify --sourcemap --outfile=public/dist/webusb-installer.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@yume-chan/adb": "^2.6.4",
+    "@yume-chan/adb-credential-web": "^2.1.0",
+    "@yume-chan/adb-daemon-webusb": "^2.3.2",
+    "@yume-chan/stream-extra": "^2.6.1",
+    "fflate": "^0.8.3",
+    "semver": "^7.7.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "analog",
+    "name": "Analog FPV — Field Toolkit",
+    "repo": "kalabayevaltair/tinkerglass-mod-analog",
+    "branch": "main",
+    "maturity": "beta",
+    "tagline": "5.8 GHz приём на O4-радио + анализатор спектра, Drone Finder и Pack Counter",
+    "summary": "Приём аналогового 5.8 ГГц видео без внешнего VRX силами встроенного O4-радио (4-антенный MRC, 20 МГц). Форк Field Toolkit добавляет 48-канальный анализатор спектра, Auto-Find VTX, счётчик паков, полноэкранный Drone Finder с A2/A3-стрелками и парктроником, а также 30-секундный график RSSI в HUD.",
+    "highlights": [
+      "48-канальный 5.8 ГГц спектроанализатор + Auto-Find VTX (R/F/E/B/A)",
+      "Drone Finder: сглаженный RSSI, MAX 5s, стрелки A2/A3, калибровка 1 м и пищалка",
+      "Автосчётчик отлетанных паков, оценка дистанции и 30-с график RSSI в HUD",
+      "Быстрые ярлыки в Quickbar (джойстик вверх поверх аналогового видео)"
+    ],
+    "tags": [
+      "5.8 GHz Analog",
+      "Spectrum",
+      "Drone Finder",
+      "Pack Counter",
+      "RSSI"
+    ],
+    "replacesNote": "Если уже установлен базовый mod analog — заменит его на Field Toolkit (конфиг analog.conf сохраняется).",
+    "safetyNote": "Beta · прошивка 01.00.1600. В аналоговом режиме отключает 2.4 ГГц линк с пультом DJI.",
+    "screenshots": [
+      {
+        "path": "screenshots/spectrum.png",
+        "caption": "5.8 ГГц анализатор спектра (48 каналов) и Auto-Find VTX"
+      },
+      {
+        "path": "screenshots/finder.png",
+        "caption": "Полноэкранный Drone Finder: RSSI, MAX 5s и стрелки направления A2/A3"
+      },
+      {
+        "path": "screenshots/settings.png",
+        "caption": "Настройки Field Toolkit в консоли tinkerglass"
+      }
+    ],
+    "fallback": {
+      "tag": "v0.5.0",
+      "version": "0.5.0",
+      "publishedAt": "2026-12-16T09:58:19Z",
+      "sha256": "51c972c0357c831737305ec1f8cd7f23d5e8c1604792e81b887982fc57b7cb1b",
+      "size": 483862,
+      "assetName": "tinkerglass-mod.zip",
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-analog/releases/tag/v0.5.0",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-analog/releases/download/v0.5.0/tinkerglass-mod.zip"
+    }
+  },
+  {
+    "id": "bfconfig",
+    "name": "BF Configurator",
+    "repo": "kalabayevaltair/tinkerglass-mod-bfconfig",
+    "branch": "main",
+    "maturity": "alpha",
+    "tagline": "Нативный конфигуратор Betaflight по USB-C MSP прямо в очках",
+    "summary": "Подключается к полётному контроллеру Betaflight по USB-C (MSP v1, 115200 8N1) с управлением 5-позиционным джойстиком. Live-телеметрия, редактор VTX (Band/Channel/Power/Pit Mode), Rates и Throttle Limit, PID и профили 1–3, Battery Config, имя пилота, калибровка акселерометра, EEPROM Save и DFU.",
+    "highlights": [
+      "Live-телеметрия (~1.67 Гц): напряжение, ток, мА·ч, CPU и флаги арминга",
+      "Полная настройка VTX, Rates, PID (с переключением профилей 1–3) и Battery",
+      "Действия: Save to EEPROM, Calibrate Acc, Reboot FC и Enter DFU",
+      "Armed Write-Lock: принудительная проверка отсутствия арминга перед записью"
+    ],
+    "tags": [
+      "Betaflight",
+      "USB-C OTG",
+      "MSP v1",
+      "VTX / PID / Rates"
+    ],
+    "replacesNote": null,
+    "safetyNote": "Alpha · всегда снимайте пропеллеры перед подключением полётного контроллера к очкам по USB-C OTG.",
+    "screenshots": [
+      {
+        "path": "screenshots/01-status-connected.png",
+        "caption": "Живая телеметрия подключённого Betaflight FC"
+      },
+      {
+        "path": "screenshots/02-status-armed.png",
+        "caption": "Блокировка записи при арминге (Armed Write-Lock)"
+      },
+      {
+        "path": "screenshots/03-vtx-editing.png",
+        "caption": "Настройка VTX: диапазон, канал, мощность, Pit Mode"
+      },
+      {
+        "path": "screenshots/04-rates.png",
+        "caption": "Rates, профиль 1–3 и Throttle Limit"
+      },
+      {
+        "path": "screenshots/05-pid.png",
+        "caption": "Настройка PID и переключение профилей 1–3"
+      },
+      {
+        "path": "screenshots/09-battery.png",
+        "caption": "Конфигурация батареи (пороги банок и ёмкость)"
+      },
+      {
+        "path": "screenshots/08-edit-name.png",
+        "caption": "Редактор Pilot / Craft Name"
+      },
+      {
+        "path": "screenshots/06-actions.png",
+        "caption": "Вкладка Actions: EEPROM, Acc Cal, Reboot, DFU"
+      },
+      {
+        "path": "screenshots/10-confirm-acc.png",
+        "caption": "Подтверждение калибровки акселерометра"
+      },
+      {
+        "path": "screenshots/07-confirm-dfu.png",
+        "caption": "Подтверждение входа в DFU-режим"
+      }
+    ],
+    "fallback": {
+      "tag": "v0.2.1",
+      "version": "0.2.1",
+      "publishedAt": "2026-12-18T14:37:31Z",
+      "sha256": "483edb05b2ab93f815f365ca82feb9fdb4a1e13642d7e12bd35d6d182b2adc97",
+      "size": 1038012,
+      "assetName": "tinkerglass-mod.zip",
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-bfconfig/releases/tag/v0.2.1",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-bfconfig/releases/download/v0.2.1/tinkerglass-mod.zip"
+    }
+  },
+  {
+    "id": "snow",
+    "name": "Snow & Weather FX",
+    "repo": "kalabayevaltair/tinkerglass-mod-snow",
+    "branch": "main",
+    "maturity": "alpha",
+    "tagline": "30 fps Snow, Xmas, Rain и Confetti поверх интерфейса с IMU-трекингом головы",
+    "summary": "Отрисовывает 30 fps оверлей (Snow, Xmas, Rain, Confetti) прямым патчингом кадрового буфера без перерисовок Embedded Wizard и с нулевой записью на eMMC-флеш. Сугробы ложатся на окна и пункты меню, плавно скроллятся вместе со списком и осыпаются лавиной при закрытии окон или встряхивании головой.",
+    "highlights": [
+      "4 режима: Snow, Xmas (спрайты), Rain (капли и брызги) и Confetti",
+      "30.0 fps без мерцания, 0 перерисовок UI и нулевой износ eMMC",
+      "IMU Head-Tracking (core.hub): снос ветром по взгляду и лавина от тряски",
+      "Hide in flight: автоматическое скрытие во время живого FPV-полёта"
+    ],
+    "tags": [
+      "30 fps Overlay",
+      "Snow / Xmas / Rain / Confetti",
+      "IMU Head-Tracking",
+      "Zero eMMC Wear"
+    ],
+    "replacesNote": null,
+    "safetyNote": "Alpha · все настройки применяются мгновенно (live) без перезагрузки интерфейса.",
+    "screenshots": [
+      {
+        "path": "docs/goggles_v120_xmas.png",
+        "caption": "Тема Xmas с сугробами на окнах интерфейса"
+      },
+      {
+        "path": "docs/goggles_v120_rain.png",
+        "caption": "Тема Rain — косой дождь с брызгами на панелях"
+      },
+      {
+        "path": "docs/goggles_v120_confetti.png",
+        "caption": "Тема Confetti с вращающимися конфетти"
+      },
+      {
+        "path": "docs/goggles_v110_dji_menu.png",
+        "caption": "Оверлей и сугробы поверх нативного меню DJI"
+      },
+      {
+        "path": "docs/goggles_v5_snow_page.png",
+        "caption": "Живые настройки Snow в консоли tinkerglass"
+      },
+      {
+        "path": "docs/goggles_v5_home.png",
+        "caption": "Эффект на домашнем экране tinkerglass"
+      }
+    ],
+    "fallback": {
+      "tag": "v2.0.0",
+      "version": "2.0.0",
+      "publishedAt": "2026-12-18T14:27:25Z",
+      "sha256": "36e60e8aac413ee2331bf898d5acc69722f32843a3ee70d8f48959c0a1227138",
+      "size": 2332636,
+      "assetName": "tinkerglass-mod.zip",
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/tag/v2.0.0",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/download/v2.0.0/tinkerglass-mod.zip"
+    }
+  }
+]
