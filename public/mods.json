@@ -143,7 +143,7 @@
       "Zero eMMC Wear"
     ],
     "replacesNote": null,
-    "safetyNote": "Alpha · все настройки применяются мгновенно (live) без перезагрузки интерфейса.",
+    "safetyNote": "Alpha · все настройки применяются мгновенно (live) без перезагрузки интерфейса. Совместим с FlightDeck и Look Up через gfx0.zones (пропускает активные зоны без перекрытий).",
     "screenshots": [
       {
         "path": "docs/goggles_v120_xmas.png",
@@ -171,14 +171,14 @@
       }
     ],
     "fallback": {
-      "tag": "v2.0.0",
-      "version": "2.0.0",
-      "publishedAt": "2026-12-18T14:27:25Z",
-      "sha256": "36e60e8aac413ee2331bf898d5acc69722f32843a3ee70d8f48959c0a1227138",
-      "size": 2332636,
+      "tag": "v2.0.1",
+      "version": "2.0.1",
+      "publishedAt": "2026-12-22T13:43:06Z",
+      "sha256": "0b7ac168d6ad8c475d2f91c14b9a6dd9ce5b3437be4a7c9c0e9a7f4b7cc4994e",
+      "size": 2334538,
       "assetName": "tinkerglass-mod.zip",
-      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/tag/v2.0.0",
-      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/download/v2.0.0/tinkerglass-mod.zip"
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/tag/v2.0.1",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-snow/releases/download/v2.0.1/tinkerglass-mod.zip"
     }
   },
   {
@@ -203,7 +203,7 @@
       "Zero eMMC Wear"
     ],
     "replacesNote": null,
-    "safetyNote": "Alpha · требует core.hub. При совместной работе со Snow включите Hide in flight = On в настройках Snow, чтобы два gfx0-оверлея не перекрывались в полёте.",
+    "safetyNote": "Alpha · требует core.hub. Поддерживает совместную работу с FlightDeck и Snow через gfx0.zones (без перекрытий, автоматически сдвигает верхнюю подсветку под Health Bar).",
     "screenshots": [
       {
         "path": "docs/goggles_triggered.png",
@@ -219,14 +219,49 @@
       }
     ],
     "fallback": {
-      "tag": "v1.0.0",
-      "version": "1.0.0",
-      "publishedAt": "2026-12-18T14:54:09Z",
-      "sha256": "4551e81dac947b04c56c19d9a98020f3316ff6760fa2b8a655604d40f4e2b943",
-      "size": 5060241,
+      "tag": "v1.0.1",
+      "version": "1.0.1",
+      "publishedAt": "2026-12-22T13:43:25Z",
+      "sha256": "71afc25b4b7bb9c91737422b7c8bfbc4ca289627d9ec7ddd0eb7c7b1aba20e79",
+      "size": 5063831,
       "assetName": "tinkerglass-mod.zip",
-      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/tag/v1.0.0",
-      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/download/v1.0.0/tinkerglass-mod.zip"
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/tag/v1.0.1",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-lookup/releases/download/v1.0.1/tinkerglass-mod.zip"
+    }
+  },
+  {
+    "id": "flightdeck",
+    "name": "FlightDeck",
+    "repo": "kalabayevaltair/tinkerglass-mod-flightdeck",
+    "branch": "main",
+    "maturity": "alpha",
+    "tagline": "Верхний Health Bar (gfx0), Pre-Flight чеклист в 1 клик и DVR Quick Tag",
+    "summary": "Объединяет три лёгкие полевые утилиты для DJI Goggles 3 с нулевым libm и без перерисовок Embedded Wizard: однострочный верхний Health Bar на gfx0 (заряд батареи, температура MCU, CPU, свободное место SD и счётчик полётов), всплывающий Pre-Flight чеклист (живые проверки + 4 ручные галочки) и DVR Quick Tag с read-only проверкой QuickTime moov и атомарным сохранением тегов в tags.tsv.",
+    "highlights": [
+      "Верхний Health Bar на gfx0: BAT, TMP, CPU, DVR free, FLT и бейдж REC",
+      "Pre-Flight чеклист в 1 клик (More → FlightDeck или Double BACK на Home)",
+      "DVR Quick Tag: read-only проверка moov, отказ тегировать [REC] и tags.tsv",
+      "Одновременная работа с Look Up и Snow через gfx0.zones (без libm)"
+    ],
+    "tags": [
+      "Health Bar",
+      "Pre-Flight Checklist",
+      "DVR Quick Tag",
+      "gfx0.zones",
+      "Zero libm"
+    ],
+    "replacesNote": null,
+    "safetyNote": "Alpha · не изменяет видеофайлы в DCIM; теги сохраняются только в /data/tinkerglass/data/flightdeck/tags.tsv. Совместим с Look Up и Snow через gfx0.zones.",
+    "screenshots": [],
+    "fallback": {
+      "tag": "v0.1.1",
+      "version": "0.1.1",
+      "publishedAt": "2026-12-22T13:43:16Z",
+      "sha256": "fbc882881feaca135d65b697f0e6382e3a2b0a2cccd987f573c2a9a711edd47e",
+      "size": 53451,
+      "assetName": "tinkerglass-mod.zip",
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/tag/v0.1.1",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/download/v0.1.1/tinkerglass-mod.zip"
     }
   }
 ]

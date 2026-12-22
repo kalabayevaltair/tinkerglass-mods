@@ -9,7 +9,8 @@
 - **[`tinkerglass-mod-analog`](https://github.com/kalabayevaltair/tinkerglass-mod-analog)** — форк Field Toolkit: 5.8 ГГц анализатор спектра (48 каналов), Auto-Find VTX, Drone Finder с A2/A3-стрелками и пищалкой-парктроником, Pack Counter, оценка дистанции и график RSSI.
 - **[`tinkerglass-mod-bfconfig`](https://github.com/kalabayevaltair/tinkerglass-mod-bfconfig)** — нативный Betaflight MSP-конфигуратор по USB-C OTG (телеметрия, VTX, Rates, PID, Battery, калибровка акселерометра, EEPROM/DFU с блокировкой записи при арминге).
 - **[`tinkerglass-mod-snow`](https://github.com/kalabayevaltair/tinkerglass-mod-snow)** — 30 fps оверлей (Snow / Xmas / Rain / Confetti) с прямым патчингом кадрового буфера и опциональным IMU-трекингом головы (`core.hub`).
-- **[`tinkerglass-mod-lookup`](https://github.com/kalabayevaltair/tinkerglass-mod-lookup)** — ультралёгкое IMU-напоминание поднять голову (`Look Up`, 100 Гц `core.hub`, янтарная подсветка края, прицел горизонта и опциональный сигнал `BuzzerManager`).
+- **[`tinkerglass-mod-lookup`](https://github.com/kalabayevaltair/tinkerglass-mod-lookup)** — ультралёгкое IMU-напоминание поднять голову (`Look Up`, 100 Гц `core.hub`, янтарная подсветка края, прицел горизонта и опциональный сигнал `BuzzerManager`, `gfx0.zones`).
+- **[`tinkerglass-mod-flightdeck`](https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck)** — верхний `gfx0` Health Bar (`BAT`/`TMP`/`CPU`/`DVR`/`FLT`), Pre-Flight чеклист в 1 клик и read-only `moov`-проверенный DVR Quick Tag (`tags.tsv`, `gfx0.zones`, без `libm`).
 
 ## Как устроен безопасный WebUSB-установщик
 
