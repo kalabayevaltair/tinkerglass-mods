@@ -235,33 +235,35 @@
     "repo": "kalabayevaltair/tinkerglass-mod-flightdeck",
     "branch": "main",
     "maturity": "alpha",
-    "tagline": "Верхний Health Bar (gfx0), Pre-Flight чеклист в 1 клик и DVR Quick Tag",
-    "summary": "Объединяет три лёгкие полевые утилиты для DJI Goggles 3 с нулевым libm и без перерисовок Embedded Wizard: однострочный верхний Health Bar на gfx0 (заряд батареи, температура MCU, CPU, свободное место SD и счётчик полётов), всплывающий Pre-Flight чеклист (живые проверки + 4 ручные галочки) и DVR Quick Tag с read-only проверкой QuickTime moov и атомарным сохранением тегов в tags.tsv.",
+    "tagline": "Верхний Health Bar (gfx0), Pre-Flight чеклист, DVR Quick Tag и Post-Flight Stats Card",
+    "summary": "Объединяет четыре лёгкие полевые утилиты для DJI Goggles 3 с нулевым libm и без перерисовок Embedded Wizard: однострочный верхний Health Bar на gfx0 (заряд батареи, температура MCU, CPU, свободное место SD и счётчик полётов), всплывающий Pre-Flight чеклист (живые проверки + 4 ручные галочки), DVR Quick Tag с read-only проверкой QuickTime moov и атомарным сохранением тегов в tags.tsv, и Post-Flight Stats Card (показывается на REC -> IDLE или из More: длительность, напряжение старт/мин/финал из DUSS7F cur_vol, CPU средн./пик, свободное место DVR, авто-скрытие/BACK и опциональный атомарный postflight.tsv).",
     "highlights": [
       "Верхний Health Bar на gfx0: BAT, TMP, CPU, DVR free, FLT и бейдж REC",
       "Pre-Flight чеклист в 1 клик (More → FlightDeck или Double BACK на Home)",
       "DVR Quick Tag: read-only проверка moov, отказ тегировать [REC] и tags.tsv",
+      "Post-Flight Stats Card: REC -> IDLE / More, DUSS7F cur_vol, авто-скрытие/BACK и опциональный postflight.tsv",
       "Одновременная работа с Look Up и Snow через gfx0.zones (без libm)"
     ],
     "tags": [
       "Health Bar",
       "Pre-Flight Checklist",
       "DVR Quick Tag",
+      "Post-Flight Card",
       "gfx0.zones",
       "Zero libm"
     ],
     "replacesNote": null,
-    "safetyNote": "Alpha · не изменяет видеофайлы в DCIM; теги сохраняются только в /data/tinkerglass/data/flightdeck/tags.tsv. Совместим с Look Up и Snow через gfx0.zones.",
+    "safetyNote": "Alpha · не изменяет видеофайлы в DCIM; теги сохраняются только в /data/tinkerglass/data/flightdeck/tags.tsv (и опциональные сводки в postflight.tsv без записей на eMMC во время полёта). Совместим с Look Up и Snow через gfx0.zones.",
     "screenshots": [],
     "fallback": {
-      "tag": "v0.1.2",
-      "version": "0.1.2",
-      "publishedAt": "2026-12-24T02:44:58Z",
-      "sha256": "17195bacb9f0e9df363fa79b9fe582366bed9aec847b0bc4e5021c5c7169c21a",
-      "size": 55326,
+      "tag": "v0.2.0",
+      "version": "0.2.0",
+      "publishedAt": "2026-12-24T03:22:11Z",
+      "sha256": "92867c61e889d31407807272c8171048d1107889ef44df5f8df6a6aabca9632f",
+      "size": 66415,
       "assetName": "tinkerglass-mod.zip",
-      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/tag/v0.1.2",
-      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/download/v0.1.2/tinkerglass-mod.zip"
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/tag/v0.2.0",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/download/v0.2.0/tinkerglass-mod.zip"
     }
   }
 ]
