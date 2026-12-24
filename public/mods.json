@@ -254,14 +254,14 @@
     "safetyNote": "Alpha · не изменяет видеофайлы в DCIM; теги сохраняются только в /data/tinkerglass/data/flightdeck/tags.tsv. Совместим с Look Up и Snow через gfx0.zones.",
     "screenshots": [],
     "fallback": {
-      "tag": "v0.1.1",
-      "version": "0.1.1",
-      "publishedAt": "2026-12-22T13:43:16Z",
-      "sha256": "fbc882881feaca135d65b697f0e6382e3a2b0a2cccd987f573c2a9a711edd47e",
-      "size": 53451,
+      "tag": "v0.1.2",
+      "version": "0.1.2",
+      "publishedAt": "2026-12-24T02:44:58Z",
+      "sha256": "17195bacb9f0e9df363fa79b9fe582366bed9aec847b0bc4e5021c5c7169c21a",
+      "size": 55326,
       "assetName": "tinkerglass-mod.zip",
-      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/tag/v0.1.1",
-      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/download/v0.1.1/tinkerglass-mod.zip"
+      "releaseUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/tag/v0.1.2",
+      "downloadUrl": "https://github.com/kalabayevaltair/tinkerglass-mod-flightdeck/releases/download/v0.1.2/tinkerglass-mod.zip"
     }
   }
 ]
